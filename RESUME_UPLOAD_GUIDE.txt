@@ -1,0 +1,113 @@
+# 📄 HOW TO UPLOAD RESUME - Growth Coach
+
+## **STEP-BY-STEP GUIDE**
+
+### **1. TEACHER LOGIN FIRST**
+- Open `index.html`
+- Click on **"Teacher"** card or "Teacher Login"
+- Enter your email and password
+- Click **Login** ✅
+
+### **2. YOU'RE NOW IN TEACHER DASHBOARD**
+After successful login, you'll be redirected to `teacher-dashboard.html`
+
+### **3. LOCATE RESUME UPLOAD SECTION**
+Look for the **"📄 Upload Your Resume"** section on the page
+
+### **4. TWO WAYS TO UPLOAD RESUME**
+
+#### **Method A: Drag & Drop** (Easiest)
+1. Find the blue dashed box that says "Drag and drop your resume here"
+2. Open your file explorer
+3. Find your resume file (PDF, DOC, or DOCX)
+4. **Drag** the file and **Drop** it into the blue box
+5. Done! ✅
+
+#### **Method B: Click to Browse**
+1. Click on the blue dashed box "Drag and drop your resume here"
+2. Or click anywhere in that area
+3. Your file browser will open
+4. Select your resume file
+5. Click **Open**
+6. Done! ✅
+
+### **5. WHAT HAPPENS AFTER UPLOAD**
+- ✅ File gets validated
+- ✅ File name appears on the page
+- ✅ Success message shows
+- ✅ File is saved in your browser's storage
+- ✅ You can change it anytime
+
+### **6. CHANGE YOUR RESUME**
+- Click the **"Change File"** button next to your uploaded resume
+- Select a new resume file
+- Previous file will be replaced
+
+---
+
+## **✅ SUPPORTED FILE FORMATS**
+- 📄 PDF (.pdf)
+- 📝 Word Documents (.doc, .docx)
+
+## **⚠️ REQUIREMENTS**
+- **Maximum file size:** 5 MB
+- **Minimum file size:** None
+- **File must be:** Professional resume
+
+---
+
+## **🎯 QUICK TIPS**
+
+1. **Name your resume clearly**
+   - ❌ Don't: "document1.pdf"
+   - ✅ Do: "Jaswant_Resume.pdf" or "Teacher_Resume.pdf"
+
+2. **Use PDF for safety**
+   - PDF preserves formatting
+   - Works on all devices
+   - Professional look
+
+3. **Keep it updated**
+   - Upload new version when you update resume
+   - Schools see your latest resume
+
+4. **File size matters**
+   - Keep resume under 5MB
+   - Compress images if needed
+   - Most resumes are less than 1MB
+
+---
+
+## **🔍 WHERE DOES IT SAVE?**
+- Your resume info is saved locally in your browser
+- When you logout and login again, your resume info is retained
+- Schools can see your resume when they search for teachers
+
+---
+
+## **❓ TROUBLESHOOTING**
+
+**Problem: "File size must be less than 5MB"**
+- Solution: Compress your resume or remove large images
+
+**Problem: "Please upload a PDF or Word document"**
+- Solution: Make sure file is .pdf, .doc, or .docx format
+
+**Problem: Nothing happens when I drag file**
+- Solution: Try clicking to browse instead
+- Make sure you're dragging a valid resume file
+
+**Problem: File not showing after upload**
+- Solution: Refresh the page
+- Try uploading again
+
+---
+
+## **📱 WORKS ON**
+✅ Desktop browsers (Chrome, Firefox, Edge)
+✅ Mobile browsers (responsive)
+✅ All operating systems
+
+---
+
+**That's it! Your resume is now part of your teacher profile! 🎓📄**

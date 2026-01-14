@@ -1,0 +1,224 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Registration - Growth Coach</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1 class="logo">📚 Growth Coach</h1>
+                </a>
+                <p class="tagline">School Registration</p>
+            </div>
+            <div class="language-switcher">
+                <button id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+            </div>
+        </header>
+
+        <!-- Registration Form -->
+        <div class="form-container" style="max-width: 700px;">
+            <div class="form-header">
+                <div class="card-icon">🏫</div>
+                <h2 id="regTitle">School Registration</h2>
+                <p id="regSubtitle">Register your school to find qualified teachers</p>
+            </div>
+
+            <form id="schoolRegisterForm" onsubmit="handleSchoolRegister(event)">
+                <!-- School Information -->
+                <h3 style="color: var(--primary-blue); margin-bottom: 20px;">🏫 School Information</h3>
+                
+                <div class="form-group">
+                    <label for="schoolName" id="schoolNameLabel">School Name *</label>
+                    <input type="text" id="schoolName" name="schoolName" placeholder="Enter school name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="schoolCode" id="schoolCodeLabel">School Code / UDISE Code</label>
+                    <input type="text" id="schoolCode" name="schoolCode" placeholder="Enter school code (if available)">
+                </div>
+
+                <div class="form-group">
+                    <label for="schoolType" id="schoolTypeLabel">School Type *</label>
+                    <select id="schoolType" name="schoolType" required>
+                        <option value="">Select School Type</option>
+                        <option value="Primary">Primary School</option>
+                        <option value="Middle">Middle School</option>
+                        <option value="Secondary">Secondary School</option>
+                        <option value="Senior Secondary">Senior Secondary School</option>
+                        <option value="CBSE">CBSE Affiliated</option>
+                        <option value="ICSE">ICSE Affiliated</option>
+                        <option value="State Board">State Board</option>
+                        <option value="International">International School</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="board" id="boardLabel">Board / Affiliation *</label>
+                    <select id="board" name="board" required>
+                        <option value="">Select Board</option>
+                        <option value="CBSE">CBSE</option>
+                        <option value="ICSE">ICSE</option>
+                        <option value="State Board">State Board</option>
+                        <option value="IB">International Baccalaureate (IB)</option>
+                        <option value="Cambridge">Cambridge</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Principal / Contact Person Information -->
+                <h3 style="color: var(--primary-blue); margin: 30px 0 20px;">👤 Principal / Contact Person Details</h3>
+
+                <div class="form-group">
+                    <label for="principalName" id="principalNameLabel">Principal Name *</label>
+                    <input type="text" id="principalName" name="principalName" placeholder="Enter principal's name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactPerson" id="contactPersonLabel">Contact Person Name</label>
+                    <input type="text" id="contactPerson" name="contactPerson" placeholder="If different from principal">
+                </div>
+
+                <div class="form-group">
+                    <label for="designation" id="designationLabel">Designation *</label>
+                    <select id="designation" name="designation" required>
+                        <option value="">Select Designation</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Vice Principal">Vice Principal</option>
+                        <option value="Director">Director / Managing Director</option>
+                        <option value="HR Manager">HR Manager</option>
+                        <option value="Administrator">Administrator</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile" id="mobileLabel">Mobile Number *</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="10 digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="altMobile" id="altMobileLabel">Alternate Mobile Number</label>
+                    <input type="tel" id="altMobile" name="altMobile" placeholder="10 digit mobile number" pattern="[0-9]{10}">
+                </div>
+
+                <div class="form-group">
+                    <label for="email" id="emailLabel">Official Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="school@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="website" id="websiteLabel">School Website (if any)</label>
+                    <input type="url" id="website" name="website" placeholder="https://www.yourschool.com">
+                </div>
+
+                <!-- School Location -->
+                <h3 style="color: var(--primary-blue); margin: 30px 0 20px;">📍 School Location</h3>
+
+                <div class="form-group">
+                    <label for="address" id="addressLabel">Complete Address *</label>
+                    <textarea id="address" name="address" placeholder="Enter complete school address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="state" id="stateLabel">State *</label>
+                    <select id="state" name="state" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district" id="districtLabel">District *</label>
+                    <input type="text" id="district" name="district" placeholder="Enter district name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city" id="cityLabel">City / Town *</label>
+                    <input type="text" id="city" name="city" placeholder="Enter city/town" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="pincode" id="pincodeLabel">Pincode *</label>
+                    <input type="text" id="pincode" name="pincode" placeholder="6 digit pincode" pattern="[0-9]{6}" required>
+                </div>
+
+                <!-- Account Security -->
+                <h3 style="color: var(--primary-blue); margin: 30px 0 20px;">🔐 Account Security</h3>
+
+                <div class="form-group">
+                    <label for="username" id="usernameLabel">Create Username *</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a unique username" minlength="4" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" id="passwordLabel">Create Password *</label>
+                    <input type="password" id="password" name="password" placeholder="Minimum 6 characters" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword" id="confirmPasswordLabel">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: start; gap: 8px; font-weight: normal;">
+                        <input type="checkbox" id="terms" style="width: auto; margin-top: 3px;" required>
+                        <span id="termsText">I agree to the Terms & Conditions and certify that all information provided is accurate</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="registerBtn">Register School</button>
+
+                <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                    <span id="haveAccountText">Already registered?</span>
+                    <a href="school-login.html" style="color: var(--primary-blue); text-decoration: none; font-weight: bold;">
+                        Login Here
+                    </a>
+                </div>
+            </form>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="index.html" class="btn btn-secondary">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

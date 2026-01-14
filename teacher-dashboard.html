@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Growth Coach</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .dashboard-welcome {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        .dashboard-welcome h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .resume-upload-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .resume-drop-zone {
+            border: 2px dashed var(--primary-blue);
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f0f7ff;
+        }
+        .resume-drop-zone:hover {
+            border-color: var(--secondary-blue);
+            background: #e8f1ff;
+        }
+        .resume-drop-zone.dragover {
+            border-color: var(--success-green);
+            background: #e8f5e9;
+        }
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .file-name {
+            margin-top: 15px;
+            padding: 15px;
+            background: var(--light-gray);
+            border-radius: 8px;
+            display: none;
+        }
+        .file-name.show {
+            display: block;
+        }
+        .profile-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .profile-info {
+            flex: 1;
+        }
+        .logout-btn {
+            background: #dc3545;
+        }
+        .logout-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1 class="logo">📚 Growth Coach</h1>
+                </a>
+                <p class="tagline">Teacher Dashboard</p>
+            </div>
+            <div class="language-switcher">
+                <button id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Welcome -->
+        <div class="dashboard-welcome">
+            <h2 id="welcomeMsg">Welcome back, Teacher!</h2>
+            <p id="userEmailDisplay"></p>
+        </div>
+
+        <!-- Resume Upload Section -->
+        <div class="resume-upload-section">
+            <h3 id="resumeTitle" style="color: var(--primary-blue); margin-bottom: 20px;">📄 Upload Your Resume</h3>
+            
+            <div class="resume-drop-zone" id="dropZone" onclick="document.getElementById('resumeFile').click()">
+                <div class="upload-icon">📤</div>
+                <h4 id="dragText">Drag and drop your resume here</h4>
+                <p id="orText" style="color: var(--dark-gray); margin: 10px 0;">or click to select file</p>
+                <p id="fileFormatText" style="font-size: 12px; color: var(--dark-gray);">Supported: PDF, DOC, DOCX (Max 5MB)</p>
+            </div>
+
+            <input type="file" id="resumeFile" style="display: none;" accept=".pdf,.doc,.docx" onchange="handleFileSelect(event)">
+
+            <div class="file-name" id="fileName">
+                <strong id="uploadedFileText">Uploaded File:</strong> <span id="fileNameDisplay"></span>
+                <button type="button" class="btn btn-secondary" style="margin-top: 10px;" id="changeFileBtn" onclick="document.getElementById('resumeFile').click()">
+                    <span id="changeFileText">Change File</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <h3 id="profileTitle" style="color: var(--primary-blue); margin-bottom: 15px;">👤 Your Profile</h3>
+                    <div id="profileDetails"></div>
+                </div>
+                <button class="btn logout-btn" onclick="logout()" id="logoutBtn">Logout</button>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h4 id="quickActionsTitle" style="color: var(--text-dark);">Quick Actions</h4>
+                <div class="links-grid" style="margin-top: 15px;">
+                    <button class="link-card" onclick="searchJobs()">
+                        <span class="link-icon">💼</span>
+                        <span id="searchJobsText">Search Jobs</span>
+                    </button>
+                    <button class="link-card" onclick="viewMyApplications()">
+                        <span class="link-icon">📊</span>
+                        <span id="viewApplicationsText">View Applications</span>
+                    </button>
+                    <button class="link-card" onclick="viewInterviews()">
+                        <span class="link-icon">📅</span>
+                        <span id="interviewsText">Interviews</span>
+                    </button>
+                    <button class="link-card" onclick="editProfile()">
+                        <span class="link-icon">⚙️</span>
+                        <span id="editProfileText">Edit Profile</span>
+                    </button>
+                    <a href="index.html" class="link-card">
+                        <span class="link-icon">🏠</span>
+                        <span id="homeText">Back to Home</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- New: Upcoming Features -->
+            <div style="margin-top: 25px;">
+                <h4 style="color: var(--primary-blue); margin-bottom: 12px;">🚀 Upcoming Features</h4>
+                <div id="upcomingFeatures" class="cards-grid"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer" style="margin-top: 30px;">
+            <p>&copy; 2026 Growth Coach - Education Platform | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Check if user is logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            checkUserLogin();
+            loadTeacherProfile();
+            setupDragAndDrop();
+            renderTeacherUpcomingFeatures('upcomingFeatures'); // render teacher-specific upcoming features
+        });
+
+        function loadTeacherProfile() {
+            const userEmail = localStorage.getItem('userEmail') || '';
+            const raw = localStorage.getItem('teacherData_' + userEmail);
+            const data = raw ? JSON.parse(raw) : null;
+
+            const displayEmail = data && data.email ? data.email : userEmail;
+            document.getElementById('userEmailDisplay').textContent = displayEmail;
+            
+            const profileDetails = document.getElementById('profileDetails');
+
+            // build profile HTML using stored data when available
+            const name = data && data.fullName ? data.fullName : '—';
+            const memberSince = data && data.registrationDate ? new Date(data.registrationDate).toLocaleDateString() : new Date().toLocaleDateString();
+            const subjects = data && data.subjects ? data.subjects : '—';
+            const experience = data && data.experience ? data.experience + ' yrs' : '—';
+            const mobile = data && data.mobile ? data.mobile : '—';
+            const resumeName = localStorage.getItem('resumeFileName') || 'No file uploaded';
+
+            profileDetails.innerHTML = `
+                <p><strong>Name:</strong> ${name}</p>
+                <p><strong id="emailText">Email:</strong> ${displayEmail}</p>
+                <p><strong>Mobile:</strong> ${mobile}</p>
+                <p id="memberSinceText"><strong>Member Since:</strong> ${memberSince}</p>
+                <p><strong>Subjects:</strong> ${subjects}</p>
+                <p><strong>Experience:</strong> ${experience}</p>
+                <p><strong>Resume:</strong> ${resumeName}</p>
+                <hr style="margin-top:12px;">
+            `;
+        }
+
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.classList.remove('dragover');
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelect({ target: { files: files } });
+                }
+            });
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate file type
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!allowedTypes.includes(file.type)) {
+                showAlert('Please upload a PDF or Word document', 'error');
+                return;
+            }
+
+            // Validate file size (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showAlert('File size must be less than 5MB', 'error');
+                return;
+            }
+
+            // Store file info
+            localStorage.setItem('resumeFileName', file.name);
+            localStorage.setItem('resumeSize', (file.size / 1024).toFixed(2) + ' KB');
+            localStorage.setItem('resumeUploadDate', new Date().toLocaleDateString());
+
+            // Display file info
+            document.getElementById('fileNameDisplay').textContent = file.name;
+            document.getElementById('fileName').classList.add('show');
+
+            showAlert('Resume uploaded successfully! 📄', 'success');
+        }
+    </script>
+</body>
+</html>

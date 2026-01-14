@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Login - Growth Coach</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <h1 class="logo">📚 Growth Coach</h1>
+                </a>
+                <p class="tagline">School Portal</p>
+            </div>
+            <div class="language-switcher">
+                <button id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+            </div>
+        </header>
+
+        <!-- Login Form -->
+        <div class="form-container">
+            <div class="form-header">
+                <div class="card-icon">🏫</div>
+                <h2 id="loginTitle">School / Principal Login</h2>
+                <p id="loginSubtitle">Sign in to access school administration</p>
+            </div>
+
+            <form id="schoolLoginForm" onsubmit="handleSchoolLogin(event)">
+                <div class="form-group">
+                    <label for="email" id="emailLabel">Email / School Code</label>
+                    <input type="text" id="email" name="email" placeholder="Enter school email or code" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" id="passwordLabel">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                        <input type="checkbox" id="remember" style="width: auto;">
+                        <span id="rememberText">Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">Login</button>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="ResetpasswordPrincipal.html" style="color: var(--primary-blue); text-decoration: none;" id="forgotLink">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-color);">
+                    <span id="noAccountText">Don't have an account?</span>
+                    <a href="school-register.html" style="color: var(--primary-blue); text-decoration: none; font-weight: bold;" id="registerLink">
+                        Register School
+                    </a>
+                </div>
+            </form>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <a href="index.html" class="btn btn-secondary">
+                    ← <span id="backHomeText">Back to Home</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

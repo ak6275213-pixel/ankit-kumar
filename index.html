@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth Coach - Education Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo">📚 Growth Coach</h1>
+                <p class="tagline">Connecting Teachers & Schools</p>
+            </div>
+            <div class="language-switcher">
+                <button id="langBtn" onclick="toggleLanguage()">हिंदी</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2 id="welcomeText">Welcome to Growth Coach</h2>
+                <p id="descText">Direct connection between Teachers and Schools - No more repeated school visits for jobs!</p>
+            </div>
+
+            <!-- User Type Selection -->
+            <div class="user-type-section">
+                <h3 id="selectUserText">Select Your Role</h3>
+                <div class="user-cards">
+                    <div class="user-card" onclick="selectUser('teacher')">
+                        <div class="card-icon">👨‍🏫</div>
+                        <h4 id="teacherText">Teacher</h4>
+                        <p id="teacherDescText">Create profile, upload resume, find jobs</p>
+                    </div>
+                    <div class="user-card" onclick="selectUser('school')">
+                        <div class="card-icon">🏫</div>
+                        <h4 id="schoolText">School / Principal</h4>
+                        <p id="schoolDescText">Post jobs, search teachers, view resumes</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h3 id="quickLinksText">Quick Actions</h3>
+                <div class="links-grid">
+                    <a href="teacher-login.html" class="link-card">
+                        <span class="link-icon">🔐</span>
+                        <span id="teacherLoginText">Teacher Login</span>
+                    </a>
+                    <a href="school-login.html" class="link-card">
+                        <span class="link-icon">🔑</span>
+                        <span id="schoolLoginText">School Login</span>
+                    </a>
+                    <a href="teacher-register.html" class="link-card">
+                        <span class="link-icon">✍️</span>
+                        <span id="teacherRegText">Teacher Registration</span>
+                    </a>
+                    <a href="school-register.html" class="link-card">
+                        <span class="link-icon">📝</span>
+                        <span id="schoolRegText">School Registration</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Growth Coach - Education Platform | All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <script src="language.js"></script>
+    <script src="app.js"></script>
+</body>cd "c:\Users\HP\OneDrive\Desktop\groth coch"
+npx http-server -p 8000
+# Then visit: http://localhost:8000
+</html>
